@@ -1,0 +1,120 @@
+<svg viewBox="0 0 680 520" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>RAG 检索增强生成工作流程图</title>
+  <desc>展示 RAG 系统从用户提问到最终答案生成的完整流程，包括知识库构建、查询处理、向量检索、重排序、上下文增强和大模型生成六个阶段。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke"
+        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <style>
+    .ts { font-family: sans-serif; font-size: 12px; fill: #5F5E5A; }
+    .th { font-family: sans-serif; font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+    .stage-label { font-family: sans-serif; font-size: 11px; font-weight: 500; fill: #888780; letter-spacing: 1px; }
+    .arrow-group { stroke: #888780; stroke-width: 1.5; fill: none; }
+    .dashed { stroke-dasharray: 4 3; }
+  </style>
+
+  <rect x="0" y="0" width="680" height="520" fill="transparent"/>
+
+  <text x="340" y="28" text-anchor="middle" style="font-family: sans-serif; font-size: 15px; font-weight: 500; fill: #2C2C2A;">RAG 工作流程图</text>
+
+  <text x="40" y="62" class="stage-label">STAGE 0 · 知识库构建（离线）</text>
+  <rect x="40" y="70" width="600" height="72" rx="10" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+  <g>
+    <rect x="60" y="84" width="130" height="44" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
+    <text class="th" x="125" y="100" text-anchor="middle" dominant-baseline="central" fill="#3C3489">文档加载</text>
+    <text class="ts" x="125" y="116" text-anchor="middle" dominant-baseline="central" fill="#534AB7">PDF/Word/网页</text>
+  </g>
+  <line x1="190" y1="106" x2="220" y2="106" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="220" y="84" width="130" height="44" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
+    <text class="th" x="285" y="100" text-anchor="middle" dominant-baseline="central" fill="#3C3489">文本切分</text>
+    <text class="ts" x="285" y="116" text-anchor="middle" dominant-baseline="central" fill="#534AB7">Chunking</text>
+  </g>
+  <line x1="350" y1="106" x2="380" y2="106" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="380" y="84" width="130" height="44" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
+    <text class="th" x="445" y="100" text-anchor="middle" dominant-baseline="central" fill="#3C3489">向量化</text>
+    <text class="ts" x="445" y="116" text-anchor="middle" dominant-baseline="central" fill="#534AB7">Embedding</text>
+  </g>
+  <line x1="510" y1="106" x2="540" y2="106" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="540" y="84" width="80" height="44" rx="8" fill="#AFA9EC" stroke="#7F77DD" stroke-width="0.5"/>
+    <text class="th" x="580" y="106" text-anchor="middle" dominant-baseline="central" fill="#26215C">向量数据库</text>
+  </g>
+
+  <line x1="580" y1="128" x2="580" y2="175" class="arrow-group dashed" marker-end="url(#arrow)"/>
+  <text x="595" y="156" class="ts" fill="#888780">存储索引</text>
+
+  <text x="40" y="172" class="stage-label">STAGE 1 · 检索（Retrieve）</text>
+
+  <g>
+    <rect x="40" y="180" width="140" height="56" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+    <text class="th" x="110" y="200" text-anchor="middle" dominant-baseline="central" fill="#0C447C">用户提问</text>
+    <text class="ts" x="110" y="218" text-anchor="middle" dominant-baseline="central" fill="#185FA5">Query</text>
+  </g>
+  <line x1="180" y1="208" x2="210" y2="208" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="210" y="180" width="140" height="56" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+    <text class="th" x="280" y="200" text-anchor="middle" dominant-baseline="central" fill="#0C447C">查询处理</text>
+    <text class="ts" x="280" y="218" text-anchor="middle" dominant-baseline="central" fill="#185FA5">改写/扩展</text>
+  </g>
+  <line x1="350" y1="208" x2="380" y2="208" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="380" y="180" width="120" height="56" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+    <text class="th" x="440" y="200" text-anchor="middle" dominant-baseline="central" fill="#0C447C">向量化</text>
+    <text class="ts" x="440" y="218" text-anchor="middle" dominant-baseline="central" fill="#185FA5">Embedding</text>
+  </g>
+  <line x1="500" y1="208" x2="540" y2="208" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="540" y="180" width="80" height="56" rx="8" fill="#378ADD" stroke="#185FA5" stroke-width="0.5"/>
+    <text class="th" x="580" y="200" text-anchor="middle" dominant-baseline="central" fill="#042C53">向量检索</text>
+    <text class="ts" x="580" y="218" text-anchor="middle" dominant-baseline="central" fill="#E6F1FB">Top-K</text>
+  </g>
+
+  <line x1="580" y1="236" x2="580" y2="270" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="480" y="270" width="140" height="44" rx="8" fill="#FAEEDA" stroke="#FAC775" stroke-width="0.5"/>
+    <text class="th" x="550" y="286" text-anchor="middle" dominant-baseline="central" fill="#633806">重排序</text>
+    <text class="ts" x="550" y="302" text-anchor="middle" dominant-baseline="central" fill="#854F0B">Re-ranking</text>
+  </g>
+
+  <text x="40" y="262" class="stage-label">STAGE 2 · 增强（Augment）</text>
+  <path d="M 550 292 Q 400 292 350 310" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="200" y="292" width="150" height="44" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
+    <text class="th" x="275" y="308" text-anchor="middle" dominant-baseline="central" fill="#085041">上下文组装</text>
+    <text class="ts" x="275" y="324" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">Context Assembly</text>
+  </g>
+
+  <line x1="275" y1="336" x2="275" y2="365" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="150" y="365" width="250" height="56" rx="8" fill="#5DCAA5" stroke="#1D9E75" stroke-width="0.5"/>
+    <text x="275" y="385" text-anchor="middle" dominant-baseline="central" style="font-family: sans-serif; font-size: 13px; font-weight: 500; fill: #04342C;">增强 Prompt</text>
+    <text x="275" y="405" text-anchor="middle" dominant-baseline="central" style="font-family: monospace; font-size: 11px; fill: #085041;">[参考资料] + [用户问题]</text>
+  </g>
+
+  <text x="40" y="358" class="stage-label">STAGE 3 · 生成（Generate）</text>
+
+  <line x1="400" y1="393" x2="440" y2="393" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="440" y="365" width="180" height="56" rx="8" fill="#F0997B" stroke="#D85A30" stroke-width="0.5"/>
+    <text x="530" y="385" text-anchor="middle" dominant-baseline="central" style="font-family: sans-serif; font-size: 14px; font-weight: 500; fill: #4A1B0C;">大语言模型</text>
+    <text x="530" y="405" text-anchor="middle" dominant-baseline="central" style="font-family: sans-serif; font-size: 12px; fill: #712B13;">LLM Generation</text>
+  </g>
+
+  <line x1="530" y1="421" x2="530" y2="455" class="arrow-group" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="380" y="455" width="240" height="44" rx="8" fill="#FAECE7" stroke="#F0997B" stroke-width="0.5"/>
+    <text class="th" x="500" y="471" text-anchor="middle" dominant-baseline="central" fill="#4A1B0C">最终答案 + 引用来源</text>
+    <text class="ts" x="500" y="487" text-anchor="middle" dominant-baseline="central" fill="#993C1D">Answer with Citations</text>
+  </g>
+
+  <path d="M 500 477 Q 300 477 110 236" class="arrow-group dashed" marker-end="url(#arrow)"/>
+  <text x="250" y="450" class="ts" fill="#888780">反馈至用户</text>
+
+</svg>
